@@ -1,0 +1,379 @@
+:root {
+  --primary-color: #03DAC6;
+  --primary-hover: #04f0da;
+  --primary-soft: rgba(3, 218, 198, 0.12);
+  --background-color: #0a0a0c;
+  --surface-color: #15151a;
+  --surface-elevated: #1b1b22;
+  --text-color: #ffffff;
+  --text-muted: #9a9aa5;
+  --border-color: #2a2a33;
+  --danger-color: #cf6679;
+  --warning-color: #facc15;
+  --success-color: #22c55e;
+  --info-color: #60a5fa;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --sidebar-width: 240px;
+}
+
+body.light-theme {
+  --background-color: #f6f7fb;
+  --surface-color: #ffffff;
+  --surface-elevated: #ffffff;
+  --text-color: #14141a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --primary-soft: rgba(3, 218, 198, 0.1);
+  --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-poppins), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body:not(.light-theme) {
+  background-image: url('https://www.transparenttextures.com/patterns/cartographer.png');
+  background-repeat: repeat;
+  background-size: 300px 300px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary-color); }
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.app {
+  max-width: 1000px;
+  margin: 15px auto 0;
+  padding: 0px;
+  font-family: var(--font-poppins), sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app h1,
+.app h2,
+.app h3 {
+  color: #fff;
+}
+
+.app h1 {
+  text-align: center;
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0;
+  text-align: left;
+  font-size: 2em;
+}
+
+.config-button {
+  background: none;
+  border: 2px solid #03DAC6;
+  border-radius: 5px;
+  color: #03DAC6;
+  font-size: 1em;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.config-button:hover {
+  background-color: #03DAC6;
+  color: #080808;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.export-button,
+.import-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: 2px solid #03DAC6;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.export-button:hover,
+.import-button:hover {
+  background-color: #03DAC6;
+  color: #080808;
+}
+
+.export-icon,
+.import-icon {
+  font-size: 1.2em;
+  color: #03DAC6;
+  transition: color 0.3s ease;
+}
+
+.export-button:hover .export-icon,
+.import-button:hover .import-icon {
+  color: #080808;
+}
+
+
+
+.import-input {
+  display: none;
+}
+
+.content-container {
+  max-width: 100%;
+  margin: 0;
+  flex: 1;
+  padding-bottom: 2rem;
+}
+
+.add-button {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s;
+}
+
+.add-button:hover {
+  background: var(--primary-hover);
+}
+
+.app-title {
+  font-size: 2em;
+  margin: 0;
+  text-align: left;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.5em;
+  }
+
+  .app-title {
+    font-size: 1.5em;
+  }
+
+  .content-container {
+    padding: 1rem;
+  }
+
+  .add-button {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  /* Make component headings smaller on mobile */
+  h2 {
+    font-size: 1.2rem !important;
+  }
+
+  h3 {
+    font-size: 1rem !important;
+  }
+}
+
+/* Light Theme Premium Aesthetics */
+body.light-theme {
+  --background-color: #f7fafc;
+  --text-color: #1a202c;
+  --border-color: #e2e8f0;
+  background-image: none !important;
+  background-color: #f7fafc !important;
+}
+
+body.light-theme .app-title,
+body.light-theme .app h1,
+body.light-theme .app h2,
+body.light-theme .app h3 {
+  color: #1a202c !important;
+}
+
+/* Overriding styling for standard cards in Light Mode */
+body.light-theme div[class*="Container"],
+body.light-theme div[class*="Card"],
+body.light-theme div[class*="Grid"],
+body.light-theme div[class*="modalContent"],
+body.light-theme div[class*="modalBody"],
+body.light-theme div[class*="subscriptionCard"],
+body.light-theme div[class*="totalsContainer"],
+body.light-theme div[class*="calendarContainer"],
+body.light-theme div[class*="graphContainer"] {
+  background: #ffffff !important;
+  color: #1a202c !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Custom adjustments for components */
+body.light-theme div[class*="subscriptionItem"],
+body.light-theme li[class*="subscriptionItem"] {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1a202c !important;
+}
+
+body.light-theme div[class*="subscriptionItemName"],
+body.light-theme h3[class*="subscriptionItemName"] {
+  color: #1a202c !important;
+}
+
+body.light-theme div[class*="subscriptionItemAmount"],
+body.light-theme p[class*="subscriptionItemAmount"] {
+  color: #4a5568 !important;
+}
+
+body.light-theme div[class*="subscriptionItemDetails"],
+body.light-theme span[class*="subscriptionItemDetails"] {
+  color: #4a5568 !important;
+}
+
+body.light-theme div[class*="subscriptionItemDueDateBadge"] {
+  background: #edf2f7 !important;
+  color: #2d3748 !important;
+}
+
+body.light-theme .subscriptionItemActions button,
+body.light-theme div[class*="subscriptionItemActions"] button {
+  background: #edf2f7 !important;
+  color: #2d3748 !important;
+}
+
+body.light-theme .subscriptionItemActions button:hover,
+body.light-theme div[class*="subscriptionItemActions"] button:hover {
+  background: #cbd5e0 !important;
+}
+
+body.light-theme .deleteButton,
+body.light-theme div[class*="deleteButton"] {
+  background: #e53e3e !important;
+  color: #ffffff !important;
+}
+
+body.light-theme select[class*="sortSelect"] {
+  background-color: #ffffff !important;
+  color: #1a202c !important;
+  border-color: #cbd5e0 !important;
+}
+
+/* Calendar Grid Light Theme overrides */
+body.light-theme div[class*="dayCell"] {
+  background: #ffffff !important;
+  border-color: #edf2f7 !important;
+  color: #2d3748 !important;
+}
+
+body.light-theme div[class*="dayCell"]:hover {
+  background: #edf2f7 !important;
+}
+
+body.light-theme div[class*="otherMonth"] {
+  color: #a0aec0 !important;
+  background: #f7fafc !important;
+}
+
+body.light-theme div[class*="today"] {
+  border: 2px solid #03DAC6 !important;
+}
+
+/* Graphs and charts in light mode */
+body.light-theme .recharts-cartesian-grid-horizontal line,
+body.light-theme .recharts-cartesian-grid-vertical line {
+  stroke: #e2e8f0 !important;
+}
+
+body.light-theme .recharts-text {
+  fill: #4a5568 !important;
+}
+
+/* Modals */
+body.light-theme div[class*="modalOverlay"] {
+  background: rgba(0, 0, 0, 0.4) !important;
+}
+
+body.light-theme input,
+body.light-theme select,
+body.light-theme textarea {
+  background: #ffffff !important;
+  color: #1a202c !important;
+  border-color: #cbd5e0 !important;
+}
+
+body.light-theme input:focus,
+body.light-theme select:focus,
+body.light-theme textarea:focus {
+  border-color: #03DAC6 !important;
+}
+
+body.light-theme div[class*="Totals"] {
+  color: #1a202c !important;
+}
+
+body.light-theme div[class*="periodToggle"] button {
+  background: #edf2f7 !important;
+  color: #2d3748 !important;
+}
+
+body.light-theme div[class*="periodToggle"] button[class*="active"] {
+  background: #03DAC6 !important;
+  color: #080808 !important;
+}
